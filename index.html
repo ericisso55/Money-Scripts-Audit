@@ -1,0 +1,2393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Money Scripts &amp; Financial Blind Spots — Spending Psychology Audit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ============================================================
+       THEME A — CRISP MODERN EDITORIAL / PLAYFUL CARD STYLE
+       ============================================================ */
+    :root {
+      --bg-paper: #F6F3EB;
+      --surface-card: #FFFDF8;
+      --surface-tint: #EFEAE0;
+      --ink: #1F2421;
+      --ink-muted: #4A524D;
+      --ink-soft: #6D7570;
+      --mustard: #E8C547;
+      --mustard-soft: #FAF1CE;
+      --terracotta: #C84B31;
+      --terracotta-hover: #AE3D26;
+      --terracotta-soft: #FCECE8;
+      --forest: #2E6F5E;
+      --forest-hover: #23584A;
+      --forest-soft: #E5F2EE;
+      --border: 1.5px solid #1F2421;
+      --shadow: 3px 3px 0px #1F2421;
+      --shadow-sm: 2px 2px 0px #1F2421;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --font-serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0 0 60px;
+      background-color: var(--bg-paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Sticky Top Bar */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: rgba(246, 243, 235, 0.94);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: var(--border);
+    }
+
+    .top-bar-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-trigger {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .brand-badge-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background-color: var(--mustard);
+      border: var(--border);
+      box-shadow: 2px 2px 0px var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--ink);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1.05rem;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: var(--border);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background-color: var(--surface-card);
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .pill-mustard {
+      background-color: var(--mustard);
+    }
+
+    .pill-terracotta {
+      background-color: var(--terracotta);
+      color: #FFFFFF;
+    }
+
+    .pill-forest {
+      background-color: var(--forest);
+      color: #FFFFFF;
+    }
+
+    .pill-soft {
+      background-color: var(--surface-tint);
+      border-color: rgba(31, 36, 33, 0.3);
+      font-weight: 700;
+    }
+
+    /* Main Container */
+    .app-shell {
+      max-width: 760px;
+      margin: 24px auto 0;
+      padding: 0 16px;
+    }
+
+    .card {
+      background-color: var(--surface-card);
+      border: var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      padding: 32px 30px;
+    }
+
+    @media (max-width: 600px) {
+      .app-shell {
+        margin-top: 14px;
+        padding: 0 12px;
+      }
+      .card {
+        padding: 22px 18px;
+      }
+      .brand-title {
+        font-size: 0.95rem;
+      }
+    }
+
+    /* Views */
+    .view {
+      display: none;
+    }
+    .view.active {
+      display: block;
+      animation: popIn 0.24s ease-out;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 5.2vw, 2.85rem);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin: 16px 0 14px;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 3.8vw, 2rem);
+      font-weight: 700;
+      line-height: 1.18;
+      letter-spacing: -0.015em;
+    }
+
+    .subcopy {
+      color: var(--ink-muted);
+      font-size: 0.98rem;
+      margin: 0 0 22px;
+    }
+
+    .body-p {
+      margin: 0 0 12px;
+      color: var(--ink-muted);
+      font-size: 0.95rem;
+    }
+    .body-p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      font-weight: 700;
+      padding: 13px 24px;
+      border-radius: var(--radius-md);
+      border: var(--border);
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.14s ease;
+      line-height: 1.2;
+      color: var(--ink);
+      background-color: var(--surface-card);
+    }
+
+    .btn:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0px var(--ink);
+    }
+
+    .btn:active {
+      transform: translate(1px, 1px);
+      box-shadow: 1px 1px 0px var(--ink);
+    }
+
+    .btn-primary {
+      background-color: var(--terracotta);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--terracotta-hover);
+    }
+
+    .btn-forest {
+      background-color: var(--forest);
+      color: #FFFFFF;
+    }
+
+    .btn-forest:hover {
+      background-color: var(--forest-hover);
+    }
+
+    .btn-mustard {
+      background-color: var(--mustard);
+      color: var(--ink);
+    }
+
+    .btn-sm {
+      padding: 8px 14px;
+      font-size: 0.82rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .btn-link {
+      background: none;
+      border: none;
+      box-shadow: none;
+      color: var(--ink-muted);
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+      padding: 6px;
+    }
+
+    .btn-link:hover {
+      color: var(--terracotta);
+    }
+
+    /* Landing */
+    .landing-hero {
+      text-align: center;
+      padding: 6px 0;
+    }
+
+    .highlights-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 26px;
+    }
+
+    .highlight-chip {
+      background-color: var(--surface-tint);
+      border: var(--border);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .landing-cta-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .landing-secondary-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .drawer-box {
+      max-width: 440px;
+      margin: 18px auto 0;
+      padding: 18px;
+      background-color: var(--mustard-soft);
+      border: var(--border);
+      border-radius: var(--radius-md);
+      text-align: left;
+    }
+
+    /* Quiz View */
+    .quiz-header {
+      margin-bottom: 20px;
+    }
+
+    .quiz-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .quiz-step-label {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background-color: var(--surface-tint);
+      border: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 5%;
+      background-color: var(--forest);
+      transition: width 0.25s ease;
+    }
+
+    .question-box {
+      background-color: var(--bg-paper);
+      border: var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px 20px;
+      margin-bottom: 18px;
+    }
+
+    .question-dim-note {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--terracotta);
+      margin-bottom: 6px;
+    }
+
+    .question-text {
+      font-family: var(--font-serif);
+      font-size: clamp(1.22rem, 3.2vw, 1.52rem);
+      font-weight: 700;
+      line-height: 1.35;
+      margin: 0;
+    }
+
+    .options-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .option-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      background-color: var(--surface-card);
+      border: var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: 2px 2px 0px var(--ink);
+      font-family: var(--font-sans);
+      font-size: 0.93rem;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+      transition: background-color 0.14s ease, transform 0.1s ease;
+    }
+
+    .option-btn:hover {
+      background-color: var(--mustard-soft);
+    }
+
+    .option-btn.selected {
+      background-color: var(--mustard);
+      transform: translate(1px, 1px);
+      box-shadow: 1px 1px 0px var(--ink);
+    }
+
+    .option-tag {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: var(--border);
+      background-color: var(--bg-paper);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .option-btn.selected .option-tag {
+      background-color: var(--ink);
+      color: #FFFFFF;
+    }
+
+    .quiz-nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* Results View */
+    .auto-unlock-banner {
+      background-color: var(--forest-soft);
+      border: var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+
+    .auto-unlock-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .archetype-card {
+      background-color: var(--mustard-soft);
+      border: var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px 22px;
+      margin-bottom: 20px;
+    }
+
+    .archetype-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .archetype-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.85rem, 4.5vw, 2.4rem);
+      font-weight: 700;
+      line-height: 1.12;
+      margin-bottom: 12px;
+    }
+
+    /* 4-Dimension Breakdown */
+    .panel-box {
+      background-color: var(--bg-paper);
+      border: var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .panel-label {
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+
+    .dim-row {
+      margin-bottom: 14px;
+    }
+    .dim-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .dim-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+      font-size: 0.87rem;
+      font-weight: 700;
+    }
+
+    .dim-level-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--ink);
+      background-color: var(--surface-card);
+      margin-right: 6px;
+    }
+
+    .dim-track {
+      width: 100%;
+      height: 10px;
+      background-color: var(--surface-card);
+      border: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .dim-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.5s ease;
+    }
+
+    /* Blind Spot Callout */
+    .blindspot-box {
+      background-color: var(--terracotta-soft);
+      border: var(--border);
+      border-left: 5px solid var(--terracotta);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      margin-bottom: 20px;
+    }
+
+    /* Free Script Box */
+    .script-card {
+      background-color: var(--surface-card);
+      border: var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .script-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .script-quote {
+      background-color: var(--bg-paper);
+      border: 1px solid rgba(31, 36, 33, 0.25);
+      border-left: 4px solid var(--forest);
+      border-radius: var(--radius-sm);
+      padding: 13px 15px;
+      margin: 0;
+      font-size: 0.93rem;
+      color: var(--ink);
+    }
+
+    .results-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Paywall Card */
+    .paywall-card {
+      margin-top: 28px;
+      background-color: var(--mustard-soft);
+      border: var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      padding: 28px 24px;
+    }
+
+    .paywall-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 18px 0 22px;
+    }
+
+    @media (max-width: 620px) {
+      .paywall-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .paywall-preview {
+      background-color: var(--surface-card);
+      border: var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+    }
+
+    .paywall-preview strong {
+      display: block;
+      color: var(--ink);
+      font-size: 0.9rem;
+      margin-bottom: 3px;
+    }
+
+    .divider {
+      border: none;
+      border-top: 1.5px dashed rgba(31, 36, 33, 0.35);
+      margin: 20px 0 16px;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .text-input {
+      flex: 1 1 200px;
+      padding: 11px 14px;
+      border: var(--border);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-sans);
+      font-size: 0.93rem;
+      color: var(--ink);
+      background-color: var(--surface-card);
+    }
+
+    .text-input:focus {
+      outline: 2px solid var(--terracotta);
+      outline-offset: 1px;
+    }
+
+    .feedback-msg {
+      margin-top: 8px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      min-height: 20px;
+    }
+
+    .msg-err { color: var(--terracotta); }
+    .msg-ok { color: var(--forest); }
+
+    /* Unlocked Toolkit */
+    .toolkit-section {
+      margin-top: 30px;
+      padding-top: 26px;
+      border-top: 2px dashed rgba(31, 36, 33, 0.25);
+    }
+
+    .toolkit-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .module-card {
+      background-color: var(--surface-card);
+      border: var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      padding: 24px 22px;
+      margin-bottom: 22px;
+    }
+
+    @media (max-width: 600px) {
+      .module-card {
+        padding: 18px 15px;
+      }
+    }
+
+    .module-kicker {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 4px;
+    }
+
+    .module-title {
+      font-family: var(--font-serif);
+      font-size: 1.48rem;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+
+    /* Tabs */
+    .tabs-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      padding: 8px 15px;
+      border: var(--border);
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-paper);
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+      transition: background-color 0.14s ease;
+    }
+
+    .tab-btn.active {
+      background-color: var(--mustard);
+      box-shadow: 2px 2px 0px var(--ink);
+    }
+
+    /* Module 1 Scripts */
+    .paid-script-item {
+      background-color: var(--bg-paper);
+      border: var(--border);
+      border-radius: var(--radius-md);
+      padding: 15px;
+      margin-bottom: 12px;
+    }
+    .paid-script-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .paid-script-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .paid-script-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    /* Module 2: 72-Hour Doom-Spending Breaker */
+    .breaker-form-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 560px) {
+      .breaker-form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .self-check-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 14px;
+      background-color: var(--bg-paper);
+      border: var(--border);
+      border-radius: var(--radius-sm);
+      margin-bottom: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .yn-group {
+      display: inline-flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .yn-btn {
+      padding: 5px 12px;
+      border: var(--border);
+      border-radius: 6px;
+      background-color: var(--surface-card);
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .yn-btn.active-yes {
+      background-color: var(--mustard);
+    }
+
+    .yn-btn.active-no {
+      background-color: var(--forest);
+      color: #FFFFFF;
+    }
+
+    .verdict-box {
+      border: var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin: 14px 0;
+      background-color: var(--surface-tint);
+    }
+
+    .verdict-box.pause {
+      background-color: var(--terracotta-soft);
+      border-left: 5px solid var(--terracotta);
+    }
+
+    .verdict-box.green {
+      background-color: var(--forest-soft);
+      border-left: 5px solid var(--forest);
+    }
+
+    .vault-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1.5px dashed rgba(31, 36, 33, 0.3);
+      margin-bottom: 12px;
+    }
+
+    .vault-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 12px 14px;
+      background-color: var(--bg-paper);
+      border: var(--border);
+      border-radius: var(--radius-sm);
+      margin-bottom: 8px;
+    }
+
+    .vault-item.skipped {
+      background-color: var(--forest-soft);
+    }
+
+    .vault-item.bought {
+      opacity: 0.72;
+    }
+
+    .vault-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* Module 3: 20-Minute Money Date Protocol */
+    .timer-card {
+      background-color: var(--mustard-soft);
+      border: var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .timer-clock {
+      font-family: var(--font-serif);
+      font-size: 2.2rem;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--ink);
+      min-width: 92px;
+    }
+
+    .protocol-step {
+      background-color: var(--bg-paper);
+      border: var(--border);
+      border-radius: var(--radius-md);
+      padding: 15px;
+      margin-bottom: 12px;
+    }
+
+    .protocol-step.done {
+      background-color: var(--forest-soft);
+    }
+
+    .protocol-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .protocol-head input[type="checkbox"] {
+      width: 19px;
+      height: 19px;
+      accent-color: var(--forest);
+      margin-top: 3px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .protocol-note {
+      width: 100%;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border: var(--border);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      color: var(--ink);
+      background-color: var(--surface-card);
+      resize: vertical;
+      min-height: 58px;
+    }
+
+    /* Module 4: Rewire Checklist */
+    .habit-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      background-color: var(--bg-paper);
+      border: var(--border);
+      border-radius: var(--radius-sm);
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+
+    .habit-row.checked {
+      background-color: var(--forest-soft);
+    }
+
+    .habit-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--forest);
+      margin-top: 3px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .habit-row.checked .habit-text {
+      text-decoration: line-through;
+      color: var(--ink-muted);
+    }
+
+    /* Footer Disclaimer */
+    .footer-disclaimer {
+      max-width: 720px;
+      margin: 26px auto 0;
+      padding: 0 16px;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--ink-soft);
+      line-height: 1.55;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <div id="brandHomeBtn" class="brand-trigger" role="button" tabindex="0" aria-label="Return to start screen">
+        <span class="brand-badge-icon" aria-hidden="true">$</span>
+        <span class="brand-title">Money Scripts &amp; Financial Blind Spots</span>
+      </div>
+      <span id="headerBadge" class="pill pill-mustard">20-QUESTION AUDIT</span>
+    </div>
+  </header>
+
+  <!-- MAIN APPLICATION CONTAINER -->
+  <main class="app-shell">
+    <div class="card">
+
+      <!-- ==================== VIEW 1: LANDING ==================== -->
+      <section id="viewLanding" class="view active">
+        <div class="landing-hero">
+          <span class="pill pill-mustard">THE PSYCHOLOGY OF SPENDING AUDIT</span>
+          <h1 class="hero-title">You Don't Need Another Budget—You Need to Decode Your Money Scripts</h1>
+          <p class="subcopy">
+            If you know what you should do with money yet still doom-spend after a hard week, avoid opening your banking app, or say yes to group dinners you cannot afford, the issue is not math. Uncover the subconscious scripts driving your spending—with zero shame.
+          </p>
+
+          <div class="highlights-row">
+            <span class="highlight-chip">~4 Minutes</span>
+            <span class="highlight-chip">14 Frequency + 6 Real-Life Scenarios</span>
+            <span class="highlight-chip">100% Private in Browser</span>
+          </div>
+
+          <div class="landing-cta-stack">
+            <button id="btnStartAudit" class="btn btn-primary" type="button">
+              Start the Audit →
+            </button>
+
+            <div class="landing-secondary-row">
+              <button id="btnViewSaved" class="btn btn-sm hidden" type="button">
+                View My Saved Results
+              </button>
+              <button id="btnJumpToolkit" class="btn btn-forest btn-sm hidden" type="button">
+                Jump Straight to Unlocked Toolkit →
+              </button>
+            </div>
+
+            <button id="btnToggleLandingUnlock" class="btn-link" type="button">
+              Already purchased? Enter unlock code
+            </button>
+          </div>
+
+          <!-- Inline Unlock Drawer -->
+          <div id="landingUnlockDrawer" class="drawer-box hidden">
+            <label for="landingUnlockInput" style="display:block; font-size:0.84rem; font-weight:700;">
+              Enter your unlock code from your PDF access guide:
+            </label>
+            <div class="input-row">
+              <input id="landingUnlockInput" class="text-input" type="text" placeholder="e.g. MONEY2026" autocomplete="off" />
+              <button id="btnLandingUnlock" class="btn btn-primary btn-sm" type="button">Unlock</button>
+            </div>
+            <div id="landingUnlockMsg" class="feedback-msg" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 2: 20-QUESTION HYBRID AUDIT ==================== -->
+      <section id="viewQuiz" class="view">
+        <div class="quiz-header">
+          <div class="quiz-meta-row">
+            <span id="quizCounter" class="quiz-step-label">Question 1 of 20</span>
+            <span id="quizPartBadge" class="pill pill-mustard">PART 1 · FREQUENCY CHECK (1–14)</span>
+          </div>
+          <div class="progress-track">
+            <div id="quizProgressFill" class="progress-fill"></div>
+          </div>
+        </div>
+
+        <div class="question-box">
+          <div id="questionSubLabel" class="question-dim-note"></div>
+          <p id="questionText" class="question-text"></p>
+        </div>
+
+        <div id="optionsContainer" class="options-list"></div>
+
+        <div class="quiz-nav-row">
+          <button id="btnPrevQ" class="btn btn-sm" type="button">← Back</button>
+          <button id="btnQuizHome" class="btn btn-sm" type="button">Start Screen</button>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 3: RESULTS & TOOLKIT ==================== -->
+      <section id="viewResults" class="view">
+
+        <!-- Fresh Auto-Unlock Notice Banner (when opened with ?unlock=money2026 before taking audit) -->
+        <div id="autoUnlockBanner" class="auto-unlock-banner hidden">
+          <div class="auto-unlock-top">
+            <span class="pill pill-forest">TOOLKIT UNLOCKED ✓</span>
+            <button id="btnTakeAuditBanner" class="btn btn-primary btn-sm" type="button">
+              Take 4-Min Audit →
+            </button>
+          </div>
+          <h2 class="section-title" style="margin-bottom:6px;">Your Complete Money Scripts Toolkit Is Ready</h2>
+          <p class="body-p">
+            Toolkit Unlocked ✓ — You can explore all 4 modules below immediately, or take the 20-question audit to personalize your archetype results.
+          </p>
+        </div>
+
+        <!-- Personalized Free Results (shown when 20 questions completed) -->
+        <div id="personalizedResults">
+          <div class="archetype-card">
+            <div class="archetype-top">
+              <span id="archetypeKicker" class="pill pill-terracotta">YOUR DOMINANT MONEY SCRIPT</span>
+              <span id="intensityBadge" class="pill">Pattern Intensity: 0%</span>
+            </div>
+            <h2 id="archetypeTitle" class="archetype-title">The Ostrich Avoider</h2>
+            <p id="archetypePara1" class="body-p"></p>
+            <p id="archetypePara2" class="body-p"></p>
+          </div>
+
+          <!-- 4-Dimension Breakdown -->
+          <div class="panel-box">
+            <div class="panel-label">Your 4-Dimension Breakdown</div>
+            <div id="dimensionBars"></div>
+          </div>
+
+          <!-- Core Financial Blind Spot -->
+          <div class="blindspot-box">
+            <div class="panel-label" style="color:var(--terracotta); margin-bottom:6px;">Your Core Financial Blind Spot</div>
+            <p id="blindSpotText" class="body-p" style="color:var(--ink);"></p>
+          </div>
+
+          <!-- Free Tailored Script -->
+          <div class="script-card">
+            <div class="script-card-head">
+              <div>
+                <span class="pill pill-mustard" style="margin-bottom:8px;">FREE TAILORED SCRIPT</span>
+                <h3 id="freeScriptTitle" style="font-size:1.02rem; font-weight:800;"></h3>
+              </div>
+              <button id="btnCopyFreeScript" class="btn btn-sm" type="button">Copy Script</button>
+            </div>
+            <p id="freeScriptBody" class="script-quote"></p>
+          </div>
+
+          <div class="results-actions">
+            <button id="btnRetakeAudit" class="btn btn-sm" type="button">↻ Retake Audit</button>
+            <button id="btnBackToStart" class="btn btn-sm" type="button">Back to Start</button>
+          </div>
+        </div>
+
+        <!-- PAYWALL GATE (Shown when NOT unlocked) -->
+        <div id="paywallGate" class="paywall-card">
+          <span class="pill pill-terracotta" style="margin-bottom:10px;">COMPLETE ACTION KIT</span>
+          <h2 class="section-title">Unlock Your Complete Money Scripts &amp; Boundary Toolkit</h2>
+          <p class="body-p" style="margin-top:8px;">
+            Stop fighting your own willpower. Get the exact scripts, 72-hour impulse breaker, and zero-shame money date routine to shift your spending habits starting tonight.
+          </p>
+
+          <div class="paywall-grid">
+            <div class="paywall-preview">
+              <strong>1. 15 Awkward Money &amp; Boundary Scripts</strong>
+              Soft / Clear / Firm templates for unfair dinner splits, lending requests &amp; partner talks.
+            </div>
+            <div class="paywall-preview">
+              <strong>2. The 72-Hour Doom-Spending Breaker</strong>
+              Interactive impulse check + cooling-off vault that tracks total dollars paused.
+            </div>
+            <div class="paywall-preview">
+              <strong>3. 20-Minute No-Shame Money Date</strong>
+              Built-in 20:00 timer + 4 structured steps to beat the Ostrich Effect calmly.
+            </div>
+            <div class="paywall-preview">
+              <strong>4. Money Script Rewire Checklist</strong>
+              12 filterable weekly micro-habits tailored to your exact spending blind spots.
+            </div>
+          </div>
+
+          <a href="https://payhip.com/b/koOia" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width:100%;">
+            Unlock Full Toolkit — $12.99 →
+          </a>
+
+          <hr class="divider" />
+
+          <div>
+            <label for="paywallUnlockInput" style="display:block; font-size:0.86rem; font-weight:700;">
+              Already purchased? Enter your unlock code from your PDF access guide:
+            </label>
+            <div class="input-row">
+              <input id="paywallUnlockInput" class="text-input" type="text" placeholder="Enter your unlock code" autocomplete="off" />
+              <button id="btnPaywallUnlock" class="btn btn-sm" type="button" style="padding:10px 20px;">Unlock</button>
+            </div>
+            <div id="paywallUnlockMsg" class="feedback-msg" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <!-- UNLOCKED INTERACTIVE TOOLKIT (Revealed when unlocked) -->
+        <div id="unlockedToolkit" class="toolkit-section hidden">
+          <div class="toolkit-header">
+            <div>
+              <h2 class="section-title">Your Interactive Toolkit</h2>
+              <p class="body-p" style="font-size:0.85rem;">All vault items, notes, and checklists save automatically on this device.</p>
+            </div>
+            <span class="pill pill-forest">UNLOCKED ✓</span>
+          </div>
+
+          <!-- MODULE 01: 15 AWKWARD MONEY & BOUNDARY SCRIPTS -->
+          <div class="module-card">
+            <div class="module-kicker">Module 01 · Word-for-Word Templates</div>
+            <h3 class="module-title">15 Awkward Money &amp; Boundary Scripts</h3>
+            <p class="body-p" style="margin-bottom:14px;">Switch tones to match the relationship, then copy and adapt in seconds.</p>
+
+            <div class="tabs-row" role="tablist" aria-label="Script Tone">
+              <button class="tab-btn active" data-tone="soft" type="button">Soft</button>
+              <button class="tab-btn" data-tone="clear" type="button">Clear</button>
+              <button class="tab-btn" data-tone="firm" type="button">Firm</button>
+            </div>
+
+            <div id="paidScriptsContainer"></div>
+          </div>
+
+          <!-- MODULE 02: THE 72-HOUR DOOM-SPENDING BREAKER -->
+          <div class="module-card">
+            <div class="module-kicker">Module 02 · Impulse Pause Tool</div>
+            <h3 class="module-title">The 72-Hour Doom-Spending Breaker</h3>
+            <p class="body-p" style="margin-bottom:14px;">Run a non-essential purchase through these 4 quick checks before you hit checkout.</p>
+
+            <div class="breaker-form-grid">
+              <input id="breakerItemName" class="text-input" type="text" placeholder="Item name (e.g. $85 Jacket)" />
+              <input id="breakerItemPrice" class="text-input" type="number" min="0" step="1" placeholder="Price ($)" />
+            </div>
+
+            <div id="breakerChecksContainer"></div>
+
+            <div id="breakerVerdictBox" class="verdict-box">
+              <strong id="breakerVerdictTitle" style="display:block; margin-bottom:4px;">Answer the 4 checks above for an instant verdict</strong>
+              <span id="breakerVerdictDesc" style="font-size:0.86rem; color:var(--ink-muted);">Separating emotional relief from genuine need takes less than 20 seconds.</span>
+            </div>
+
+            <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+              <button id="btnAddToVault" class="btn btn-primary btn-sm" type="button">
+                Add to 72-Hour Cooling-Off Vault
+              </button>
+              <span id="breakerFormMsg" class="feedback-msg" style="margin:0;"></span>
+            </div>
+
+            <div class="vault-header">
+              <strong style="font-size:0.95rem;">72-Hour Cooling-Off Vault</strong>
+              <span id="totalPausedPill" class="pill pill-forest">Total Impulse Spend Paused: $0</span>
+            </div>
+            <div id="vaultListContainer"></div>
+          </div>
+
+          <!-- MODULE 03: THE 20-MINUTE NO-SHAME MONEY DATE PROTOCOL -->
+          <div class="module-card">
+            <div class="module-kicker">Module 03 · Beat the Ostrich Effect</div>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+              <div>
+                <h3 class="module-title" style="margin-bottom:2px;">The 20-Minute No-Shame Money Date</h3>
+                <p class="body-p" style="font-size:0.86rem;">A calm, structured 4-step routine to look at your numbers without spiraling.</p>
+              </div>
+              <button id="btnResetMoneyDate" class="btn btn-sm" type="button">Reset Date</button>
+            </div>
+
+            <div class="timer-card">
+              <div>
+                <div id="moneyDateClock" class="timer-clock">20:00</div>
+                <div style="font-size:0.82rem; color:var(--ink-muted); margin-top:4px;">20-minute calm review timer</div>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button id="btnTimerStartPause" class="btn btn-primary btn-sm" type="button">Start Timer</button>
+                <button id="btnTimerReset" class="btn btn-sm" type="button">Reset</button>
+              </div>
+            </div>
+
+            <div id="moneyDateStepsContainer"></div>
+          </div>
+
+          <!-- MODULE 04: INTERACTIVE MONEY SCRIPT REWIRE CHECKLIST -->
+          <div class="module-card">
+            <div class="module-kicker">Module 04 · Weekly Micro-Habits</div>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+              <div>
+                <h3 class="module-title" style="margin-bottom:2px;">Interactive Money Script Rewire Checklist</h3>
+                <p class="body-p" style="font-size:0.86rem;">Pick 1–2 small habits this week to rewire your dominant spending pattern.</p>
+              </div>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span id="rewireCounterPill" class="pill pill-mustard">0 / 12 Done</span>
+                <button id="btnResetRewire" class="btn btn-sm" type="button">Reset Checklist</button>
+              </div>
+            </div>
+
+            <div class="tabs-row" role="tablist" aria-label="Archetype Filter">
+              <button class="tab-btn active" data-filter="all" type="button">All</button>
+              <button class="tab-btn" data-filter="d1" type="button">Ostrich Avoider</button>
+              <button class="tab-btn" data-filter="d2" type="button">Dopamine Spender</button>
+              <button class="tab-btn" data-filter="d3" type="button">Scarcity Sentinel</button>
+              <button class="tab-btn" data-filter="d4" type="button">Social Over-Giver</button>
+            </div>
+
+            <div id="rewireChecklistContainer"></div>
+          </div>
+
+        </div>
+
+      </section>
+    </div>
+  </main>
+
+  <!-- COMPLIANCE FOOTER -->
+  <footer class="footer-disclaimer">
+    Disclaimer: This audit and toolkit are designed for educational, self-reflection, and behavioral habit-building purposes only. They do not constitute licensed financial advice, investment guidance, tax counsel, or clinical psychotherapy.
+  </footer>
+
+  <script>
+    /* ============================================================
+       CONFIGURATION & DATA
+       ============================================================ */
+    const STORAGE_KEYS = {
+      ANSWERS: 'money_scripts_audit_answers_v1',
+      UNLOCKED: 'money_scripts_audit_unlocked',
+      VAULT: 'money_scripts_vault_v1',
+      DATE_CHECKS: 'money_scripts_date_checks_v1',
+      DATE_NOTES: 'money_scripts_date_notes_v1',
+      REWIRE_CHECKS: 'money_scripts_rewire_checks_v1'
+    };
+
+    const VALID_CODE = 'MONEY2026';
+
+    const DIMENSIONS = {
+      d1: { name: 'Money Avoidance & Ostrich Reflex', max: 30, color: '#C84B31', archetypeKey: 'd1' },
+      d2: { name: 'Emotional Spending & Dopamine Relief', max: 30, color: '#D99B26', archetypeKey: 'd2' },
+      d3: { name: 'Scarcity Anxiety & Hyper-Vigilance', max: 27, color: '#2E6F5E', archetypeKey: 'd3' },
+      d4: { name: 'Financial Boundaries & Social Friction', max: 27, color: '#4A524D', archetypeKey: 'd4' }
+    };
+
+    const FREQ_OPTIONS = [
+      { label: 'Never / Rarely', value: 0 },
+      { label: 'Sometimes', value: 1 },
+      { label: 'Often', value: 2 },
+      { label: 'Almost Always', value: 3 }
+    ];
+
+    const QUESTIONS = [
+      // PART 1: FREQUENCY CHECK (Q1–Q14)
+      // D1: Money Avoidance & Ostrich Reflex (4 questions)
+      { type: 'freq', dim: 'd1', text: 'I put off opening my banking app or credit card statements, especially after a week when I know I spent more than usual.' },
+      { type: 'freq', dim: 'd1', text: 'I have recurring subscriptions or small monthly charges I mean to cancel, but I keep ignoring them.' },
+      { type: 'freq', dim: 'd1', text: 'Thinking about budgeting, taxes, or long-term financial planning makes my brain go foggy or makes me want to change the subject.' },
+      { type: 'freq', dim: 'd1', text: 'I prefer not to know the exact number in my checking account as long as my card does not get declined.' },
+
+      // D2: Emotional Spending & Dopamine Relief (4 questions)
+      { type: 'freq', dim: 'd2', text: 'After an exhausting, stressful, or frustrating day, I feel a strong pull to buy myself a treat or scroll shopping apps.' },
+      { type: 'freq', dim: 'd2', text: 'The excitement of ordering something new fades quickly once the package actually arrives.' },
+      { type: 'freq', dim: 'd2', text: 'I use small convenience purchases (food delivery, coffee runs, impulse add-ons) to get through low-energy days.' },
+      { type: 'freq', dim: 'd2', text: 'When I feel bored, lonely, or underappreciated, browsing online stores feels like an instant mood lift.' },
+
+      // D3: Scarcity Anxiety & Hyper-Vigilance (3 questions)
+      { type: 'freq', dim: 'd3', text: 'Even when my bills are paid and I have savings, I carry a lingering fear that one bad month could wipe me out.' },
+      { type: 'freq', dim: 'd3', text: 'I feel guilty spending money on genuine rest, comfort, or enjoyment—even when it easily fits my budget.' },
+      { type: 'freq', dim: 'd3', text: 'I check my account balances or mentally recalculate my expenses multiple times a week just to feel safe.' },
+
+      // D4: Financial Boundaries & Social Friction (3 questions)
+      { type: 'freq', dim: 'd4', text: 'I say yes to expensive dinners, trips, or group gifts I cannot comfortably afford because I do not want to seem cheap or kill the vibe.' },
+      { type: 'freq', dim: 'd4', text: 'When someone owes me money or suggests an unfair split, I stay quiet and absorb the cost to avoid an awkward moment.' },
+      { type: 'freq', dim: 'd4', text: 'I feel uncomfortable stating my real budget out loud to friends, family, or a romantic partner.' },
+
+      // PART 2: REAL-LIFE SCENARIOS (Q15–Q20)
+      {
+        type: 'scenario',
+        label: 'Scenario 1 of 6 · Late-Night Burnout',
+        text: 'It is Thursday night after a brutal work week. You are scrolling on your phone and spot an $80 non-essential item you really like. What do you honestly do?',
+        options: [
+          { tag: 'A', dim: 'd1', text: 'Buy it without checking my balance—I will deal with the credit card bill later.' },
+          { tag: 'B', dim: 'd2', text: 'Hit checkout right away because I survived a hard week and I deserve a quick dopamine hit.' },
+          { tag: 'C', dim: 'd3', text: 'Close the app immediately, feel guilty for even wanting it, and mentally stress over my savings.' },
+          { tag: 'D', dim: 'd4', text: 'Wait to see if a friend is buying it too, or buy a pricier version because I want to keep up.' }
+        ]
+      },
+      {
+        type: 'scenario',
+        label: 'Scenario 2 of 6 · The Group Dinner Split',
+        text: 'You ordered a modest meal at a group dinner, while others ordered multiple cocktails and appetizers. When the check arrives, someone says, "Let us just split it evenly!" Your reaction:',
+        options: [
+          { tag: 'A', dim: 'd1', text: 'Hand over my card without looking at the receipt—doing the math at the table feels overwhelming.' },
+          { tag: 'B', dim: 'd2', text: 'Order one more dessert or drink so I feel like I am getting my money worth out of the split.' },
+          { tag: 'C', dim: 'd3', text: 'Pay it silently, then lie awake later calculating exactly how much extra I just lost.' },
+          { tag: 'D', dim: 'd4', text: 'Smile and say "Sounds good!" even though I am quietly resentful and over budget.' }
+        ]
+      },
+      {
+        type: 'scenario',
+        label: 'Scenario 3 of 6 · The Monthly Statement',
+        text: 'Your phone buzzes with a notification: "Your monthly credit card statement is ready to view." What happens in the next 10 seconds?',
+        options: [
+          { tag: 'A', dim: 'd1', text: 'Swipe the notification away immediately and tell myself I will look at it next weekend.' },
+          { tag: 'B', dim: 'd2', text: 'Feel a spike of dread, then open another app to distract myself or browse something comforting.' },
+          { tag: 'C', dim: 'd3', text: 'Open it instantly, scrutinize every single line item, and tighten my spending for the next two weeks.' },
+          { tag: 'D', dim: 'd4', text: 'Notice half the charges were from social outings or favors for others, and sigh.' }
+        ]
+      },
+      {
+        type: 'scenario',
+        label: 'Scenario 4 of 6 · Unexpected $1,000 Windfall',
+        text: 'An unexpected $1,000 bonus or tax refund hits your checking account today. What is the very first impulse that crosses your mind?',
+        options: [
+          { tag: 'A', dim: 'd1', text: 'Leave it sitting in checking with no plan so it quietly blends into my everyday spending.' },
+          { tag: 'B', dim: 'd2', text: 'Mental shopping spree—I immediately start picturing the fun upgrades or treats I can buy.' },
+          { tag: 'C', dim: 'd3', text: 'Move every penny into savings right away and still worry it is not enough of a cushion.' },
+          { tag: 'D', dim: 'd4', text: 'Immediately think about treating friends, buying gifts, or helping a family member out.' }
+        ]
+      },
+      {
+        type: 'scenario',
+        label: 'Scenario 5 of 6 · The Over-Budget Invite',
+        text: 'A close friend texts you excitedly about a weekend trip or concert that is $400 above what you planned to spend this month. How do you respond?',
+        options: [
+          { tag: 'A', dim: 'd1', text: 'Say "Let me check my schedule!" and stall because I do not want to look at my actual numbers.' },
+          { tag: 'B', dim: 'd2', text: 'Say yes on impulse for the excitement—future me can figure out how to pay for it.' },
+          { tag: 'C', dim: 'd3', text: 'Decline immediately out of financial fear, even though I could rearrange my budget to go.' },
+          { tag: 'D', dim: 'd4', text: 'Say yes so I do not disappoint them or miss out, and quietly stress about the cost later.' }
+        ]
+      },
+      {
+        type: 'scenario',
+        label: 'Scenario 6 of 6 · Lending or Splitting a Major Cost',
+        text: 'A friend, family member, or partner asks to borrow money or asks you to cover a larger share of a shared expense than feels fair. What is your default move?',
+        options: [
+          { tag: 'A', dim: 'd1', text: 'Avoid the conversation or delay replying because money talks make me freeze up.' },
+          { tag: 'B', dim: 'd2', text: 'Agree quickly to keep the good energy flowing, then feel stressed and treat myself later to cope.' },
+          { tag: 'C', dim: 'd3', text: 'Feel a surge of panic about losing my financial safety net and get defensive.' },
+          { tag: 'D', dim: 'd4', text: 'Say yes automatically to protect the relationship, even when it puts me in a bind.' }
+        ]
+      }
+    ];
+
+    const ARCHETYPES = {
+      d1: {
+        name: 'The Ostrich Avoider',
+        kicker: 'DOMINANT SCRIPT · MONEY AVOIDANCE',
+        p1: 'When money feels stressful, messy, or tied to guilt, your nervous system protects you by looking away. Skipping statements, leaving subscriptions uncancelled, or keeping your balance vague is not laziness—it is an emotional shield against feeling judged or overwhelmed.',
+        p2: 'The irony of the Ostrich Effect is that uncertainty creates far more background anxiety than the actual numbers ever do. Once you replace marathon budgeting sessions with a calm, 20-minute no-shame check-in, the fog lifts fast.',
+        blindSpot: 'Treating "not looking" as a form of relief. Unchecked balances quietly drain your energy in the background and make small, fixable leaks feel like monsters.',
+        freeScriptTitle: 'The "No-Shame Fresh Start" Self-Check Script',
+        freeScript: 'I am going to look at my accounts for just 3 minutes today with zero judgment. Numbers are just neutral data—seeing them clearly is how I take my power back.'
+      },
+      d2: {
+        name: 'The Dopamine Spender',
+        kicker: 'DOMINANT SCRIPT · EMOTIONAL SPENDING',
+        p1: 'You are not buying random stuff because you lack discipline—you are using the checkout button as a fast-acting nervous-system regulator. After a draining workday, a stressful conversation, or a stretch of boredom, spending delivers an immediate hit of novelty and control.',
+        p2: 'Because the real need is rest, relief, or reward, strict "no-spend" bans usually backfire. Your highest-leverage shift is inserting a frictionless 72-hour pause between the urge and the purchase so you keep the joy without the regret.',
+        blindSpot: 'Confusing "I deserve a break" with "I need to buy something right now." The purchase gives a 10-minute lift, but the credit card bill creates a 30-day hangover.',
+        freeScriptTitle: 'The "72-Hour Permission Pause" Script',
+        freeScript: 'I am not telling myself no—I am just putting this in my 72-hour vault. If I still genuinely want it on [Day] when I am rested, I can buy it guilt-free.'
+      },
+      d3: {
+        name: 'The Scarcity Sentinel',
+        kicker: 'DOMINANT SCRIPT · SCARCITY ANXIETY',
+        p1: 'Your financial radar is always on high alert. Even when your bills are covered and your savings are growing, a quiet voice in the back of your mind whispers that it is never quite enough—making it surprisingly hard to relax or enjoy the money you worked hard to earn.',
+        p2: 'Hyper-vigilance often comes from past instability or being taught that safety is fragile. Rewiring this script does not mean becoming reckless; it means creating a dedicated, pre-approved "guilt-free fun" lane so your nervous system learns that enjoyment is safe.',
+        blindSpot: 'Equating constant financial worry with being responsible. Checking balances obsessively steals your peace without actually adding a single dollar to your account.',
+        freeScriptTitle: 'The "Pre-Approved Guilt-Free Spend" Script',
+        freeScript: 'My bills and savings goals are already handled. This purchase is inside my planned enjoyment budget, and I am allowed to enjoy the life I am working for.'
+      },
+      d4: {
+        name: 'The Social Over-Giver',
+        kicker: 'DOMINANT SCRIPT · FINANCIAL BOUNDARIES',
+        p1: 'For you, money is deeply tangled with belonging, generosity, and keeping the peace. Saying yes to pricey group dinners, absorbing unfair splits, or lending money you need yourself is your way of protecting relationships from awkwardness.',
+        p2: 'The hidden cost is quiet resentment—paying for other people comfort with your own financial stress. The good news is that real friends respect clear, warm money boundaries far more than you think, especially when you have the exact words ready.',
+        blindSpot: 'Assuming that stating your budget will make you look cheap or ruin the mood. In reality, saying "I am keeping things low-key this month" usually makes everyone else at the table breathe a sigh of relief.',
+        freeScriptTitle: 'The "Warm Budget Boundary" Script',
+        freeScript: 'I would love to see you! I am keeping my spending low-key this month, so I am going to skip the pricey spot—want to grab coffee or do a casual walk instead?'
+      }
+    };
+
+    const PAID_SCRIPTS = [
+      {
+        title: '1. Declining an Unfair Group-Dinner Split ("Split Evenly")',
+        soft: 'Hey everyone, I kept it pretty light tonight with just my entree—mind if I just toss in for mine plus tax and tip?',
+        clear: 'I am going to pay for what I ordered tonight since I skipped drinks. I will cover my dish plus tax and tip right now.',
+        firm: 'Let us do itemized checks tonight—I only had water and an entree, so I am just covering my own portion plus tip.'
+      },
+      {
+        title: '2. Turning Down Over-Budget Social Invites Without Guilt',
+        soft: 'That sounds so fun and I really appreciate the invite! My budget is a little tight this month, so I will sit this one out—let us catch up over coffee soon?',
+        clear: 'Thanks for inviting me! That trip is outside my budget right now, so I am going to pass. Hope you all have an amazing time.',
+        firm: 'I am sticking to a firm savings goal this quarter, so I am saying no to pricey outings for now. I am always down for a low-key hangout at home though.'
+      },
+      {
+        title: '3. Saying No to Lending Money to Friends or Family',
+        soft: 'I really care about you and I am sorry things are stressful right now. I am not in a position to lend money at the moment, but I am happy to help you brainstorm other options.',
+        clear: 'I have a personal rule against lending money to friends and family because I value our relationship too much. I cannot lend it, though I hope things smooth out soon.',
+        firm: 'I am not able to lend money right now. I need to keep my own finances protected, so I have to say no on this one.'
+      },
+      {
+        title: '4. Starting a Calm, Non-Defensive Money Talk with a Partner',
+        soft: 'Hey, I want us to feel like a team with money and not stressed about it. Could we grab coffee this weekend and spend 20 minutes looking at our goals together?',
+        clear: 'I would like to set up a quick 20-minute money check-in this week so we are on the same page about upcoming expenses. No blame—just getting clear together.',
+        firm: 'We need to align on how we are splitting shared costs so neither of us feels resentful. Let us sit down for 20 minutes on [Day] with our numbers and agree on a fair plan.'
+      },
+      {
+        title: '5. Following Up on Late Payments or Raising Your Rate',
+        soft: 'Hi [Name], hope your week is going well! Just floating invoice #[Number] back to the top of your inbox—let me know if you need anything else to process it.',
+        clear: 'Hi [Name], friendly reminder that invoice #[Number] for $[Amount] was due on [Date]. Please let me know when I can expect payment this week.',
+        firm: 'Hi [Name], starting [Date], my rate for [Service] will be $[New Rate] to reflect the current scope and value of my work. Happy to lock in your spot for next month.'
+      }
+    ];
+
+    const BREAKER_CHECKS = [
+      { id: 'c1', text: 'Am I buying this right after stress, boredom, or exhaustion?', impulseIfYes: true },
+      { id: 'c2', text: 'Have I genuinely wanted this specific item for more than 7 days?', impulseIfYes: false },
+      { id: 'c3', text: 'Would I still want it if nobody else ever saw it?', impulseIfYes: false },
+      { id: 'c4', text: 'Does this fit comfortably inside my planned guilt-free fun money?', impulseIfYes: false }
+    ];
+
+    const MONEY_DATE_STEPS = [
+      {
+        id: 'md1',
+        title: 'Step 1 (Min 0–3): Set the Nervous-System Vibe',
+        desc: 'Make a comfort drink, put on a calm playlist, and state the zero-shame rule: numbers are neutral data, not a moral grade.',
+        placeholder: 'Optional note: What made this check-in feel calmer than usual?'
+      },
+      {
+        id: 'md2',
+        title: 'Step 2 (Min 3–10): The 3-Minute Neutral Glance',
+        desc: 'Open your checking, savings, and main card. Simply note the balances without criticizing past purchases.',
+        placeholder: 'Optional note: Quick snapshot of my current balances or upcoming bills...'
+      },
+      {
+        id: 'md3',
+        title: 'Step 3 (Min 10–16): Spot 1 Hidden Leak or Forgotten Subscription',
+        desc: 'Scan the last 14 days for just one recurring charge or convenience habit that no longer sparks real value.',
+        placeholder: 'Optional note: One subscription or leak I spotted (and what I will do about it)...'
+      },
+      {
+        id: 'md4',
+        title: 'Step 4 (Min 16–20): Name 1 Micro-Win & Close the Loop',
+        desc: 'Acknowledge one smart money move you made this week (even just showing up today!), close your tabs, and move on.',
+        placeholder: 'Optional note: My financial micro-win this week...'
+      }
+    ];
+
+    const REWIRE_HABITS = [
+      // D1: Ostrich Avoider
+      { id: 'h1', dim: 'd1', tag: 'Ostrich Avoider', text: 'Open your banking app for 60 seconds every Monday morning with a cup of coffee—no spreadsheets required.' },
+      { id: 'h2', dim: 'd1', tag: 'Ostrich Avoider', text: 'Cancel one unused subscription or free trial you have been ignoring for over a month.' },
+      { id: 'h3', dim: 'd1', tag: 'Ostrich Avoider', text: 'Turn on instant transaction push notifications so spending stays visible instead of a month-end surprise.' },
+      // D2: Dopamine Spender
+      { id: 'h4', dim: 'd2', tag: 'Dopamine Spender', text: 'Remove saved credit card details from your top 2 impulse-shopping websites or apps.' },
+      { id: 'h5', dim: 'd2', tag: 'Dopamine Spender', text: 'Create a free "Decompression Menu" (walk, hot shower, favorite show) to use before opening shopping apps.' },
+      { id: 'h6', dim: 'd2', tag: 'Dopamine Spender', text: 'Log at least one tempting non-essential item in the 72-Hour Cooling-Off Vault this week.' },
+      // D3: Scarcity Sentinel
+      { id: 'h7', dim: 'd3', tag: 'Scarcity Sentinel', text: 'Set aside a dedicated, guilt-free "Fun Money" amount this month and spend it without tracking every cent.' },
+      { id: 'h8', dim: 'd3', tag: 'Scarcity Sentinel', text: 'Limit checking your bank balances to twice a week instead of daily reassurance-checking.' },
+      { id: 'h9', dim: 'd3', tag: 'Scarcity Sentinel', text: 'Write down 3 concrete facts that prove you are financially safer today than your anxiety tells you.' },
+      // D4: Social Over-Giver
+      { id: 'h10', dim: 'd4', tag: 'Social Over-Giver', text: 'Suggest a budget-friendly hangout (coffee walk, potluck, park) before a friend suggests a pricey dinner.' },
+      { id: 'h11', dim: 'd4', tag: 'Social Over-Giver', text: 'Practice saying "Let me check my budget and get back to you" instead of an automatic yes.' },
+      { id: 'h12', dim: 'd4', tag: 'Social Over-Giver', text: 'Ask for a separate check at your next group meal when you order significantly less than the table.' }
+    ];
+
+    /* ============================================================
+       STATE
+       ============================================================ */
+    let answers = new Array(QUESTIONS.length).fill(null);
+    let currentQ = 0;
+    let isUnlocked = false;
+    let openedViaAutoUnlock = false;
+    let autoAdvanceTimer = null;
+
+    // Toolkit state
+    let currentTone = 'soft';
+    let breakerAnswers = {};
+    let vaultItems = [];
+    let moneyDateChecks = {};
+    let moneyDateNotes = {};
+    let rewireChecks = {};
+    let rewireFilter = 'all';
+
+    // 20-Minute Timer State
+    let dateTimerSeconds = 20 * 60;
+    let dateTimerInterval = null;
+
+    function loadState() {
+      try {
+        const savedAns = localStorage.getItem(STORAGE_KEYS.ANSWERS);
+        if (savedAns) {
+          const parsed = JSON.parse(savedAns);
+          if (Array.isArray(parsed) && parsed.length === QUESTIONS.length) answers = parsed;
+        }
+        isUnlocked = localStorage.getItem(STORAGE_KEYS.UNLOCKED) === 'true';
+
+        const savedVault = localStorage.getItem(STORAGE_KEYS.VAULT);
+        if (savedVault) vaultItems = JSON.parse(savedVault);
+
+        const savedDC = localStorage.getItem(STORAGE_KEYS.DATE_CHECKS);
+        if (savedDC) moneyDateChecks = JSON.parse(savedDC);
+
+        const savedDN = localStorage.getItem(STORAGE_KEYS.DATE_NOTES);
+        if (savedDN) moneyDateNotes = JSON.parse(savedDN);
+
+        const savedRC = localStorage.getItem(STORAGE_KEYS.REWIRE_CHECKS);
+        if (savedRC) rewireChecks = JSON.parse(savedRC);
+      } catch (e) {}
+
+      // Check URL auto-unlock (?unlock=money2026)
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const unlockParam = params.get('unlock');
+        if (unlockParam && unlockParam.trim().toUpperCase() === VALID_CODE) {
+          isUnlocked = true;
+          openedViaAutoUnlock = true;
+          localStorage.setItem(STORAGE_KEYS.UNLOCKED, 'true');
+        }
+      } catch (e) {}
+    }
+
+    function saveAnswers() {
+      try { localStorage.setItem(STORAGE_KEYS.ANSWERS, JSON.stringify(answers)); } catch (e) {}
+    }
+
+    function hasCompletedAudit() {
+      return answers.every(a => a !== null);
+    }
+
+    /* ============================================================
+       CLIPBOARD HELPER (iFrame-safe)
+       ============================================================ */
+    function copyText(text, btn) {
+      const orig = btn.textContent;
+      const showCopied = () => {
+        btn.textContent = 'Copied ✓';
+        btn.style.backgroundColor = '#2E6F5E';
+        btn.style.color = '#FFFFFF';
+        setTimeout(() => {
+          btn.textContent = orig;
+          btn.style.backgroundColor = '';
+          btn.style.color = '';
+        }, 1500);
+      };
+
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showCopied();
+      } catch (e) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(showCopied).catch(() => {});
+        }
+      } finally {
+        document.body.removeChild(ta);
+      }
+    }
+
+    /* ============================================================
+       NAVIGATION & GLOBAL UI
+       ============================================================ */
+    function showView(id) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function refreshGlobalUI() {
+      const badge = document.getElementById('headerBadge');
+      const btnSaved = document.getElementById('btnViewSaved');
+      const btnJump = document.getElementById('btnJumpToolkit');
+      const btnToggleUnlock = document.getElementById('btnToggleLandingUnlock');
+
+      if (isUnlocked) {
+        badge.textContent = 'UNLOCKED ✓';
+        badge.className = 'pill pill-forest';
+        btnJump.classList.remove('hidden');
+        btnToggleUnlock.classList.add('hidden');
+        document.getElementById('landingUnlockDrawer').classList.add('hidden');
+      } else {
+        badge.textContent = '20-QUESTION AUDIT';
+        badge.className = 'pill pill-mustard';
+        btnJump.classList.add('hidden');
+        btnToggleUnlock.classList.remove('hidden');
+      }
+
+      if (hasCompletedAudit()) {
+        btnSaved.classList.remove('hidden');
+      } else {
+        btnSaved.classList.add('hidden');
+      }
+    }
+
+    /* ============================================================
+       QUIZ RENDERING
+       ============================================================ */
+    function renderQuestion() {
+      const q = QUESTIONS[currentQ];
+      document.getElementById('quizCounter').textContent = `Question ${currentQ + 1} of ${QUESTIONS.length}`;
+      document.getElementById('quizProgressFill').style.width = `${((currentQ + 1) / QUESTIONS.length) * 100}%`;
+
+      const partBadge = document.getElementById('quizPartBadge');
+      const subLabel = document.getElementById('questionSubLabel');
+
+      if (q.type === 'freq') {
+        partBadge.textContent = 'PART 1 · FREQUENCY CHECK (1–14)';
+        partBadge.className = 'pill pill-mustard';
+        subLabel.textContent = DIMENSIONS[q.dim].name;
+      } else {
+        partBadge.textContent = 'PART 2 · REAL-LIFE SCENARIO (15–20)';
+        partBadge.className = 'pill pill-terracotta';
+        subLabel.textContent = q.label;
+      }
+
+      document.getElementById('questionText').textContent = q.text;
+
+      const container = document.getElementById('optionsContainer');
+      container.innerHTML = '';
+
+      if (q.type === 'freq') {
+        FREQ_OPTIONS.forEach(opt => {
+          const isSelected = answers[currentQ] && answers[currentQ].value === opt.value;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'option-btn' + (isSelected ? ' selected' : '');
+          btn.innerHTML = `<span>${opt.label}</span><span class="option-tag">${opt.value}</span>`;
+          btn.addEventListener('click', () => selectAnswer({ type: 'freq', dim: q.dim, value: opt.value }, btn));
+          container.appendChild(btn);
+        });
+      } else {
+        q.options.forEach(opt => {
+          const isSelected = answers[currentQ] && answers[currentQ].tag === opt.tag;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'option-btn' + (isSelected ? ' selected' : '');
+          btn.innerHTML = `<span class="option-tag">${opt.tag}</span><span style="flex:1;">${opt.text}</span>`;
+          btn.addEventListener('click', () => selectAnswer({ type: 'scenario', dim: opt.dim, tag: opt.tag, value: 3 }, btn));
+          container.appendChild(btn);
+        });
+      }
+
+      document.getElementById('btnPrevQ').style.visibility = currentQ === 0 ? 'hidden' : 'visible';
+    }
+
+    function selectAnswer(payload, clickedBtn) {
+      if (autoAdvanceTimer) clearTimeout(autoAdvanceTimer);
+      answers[currentQ] = payload;
+      saveAnswers();
+
+      document.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+      clickedBtn.classList.add('selected');
+
+      autoAdvanceTimer = setTimeout(() => {
+        if (currentQ < QUESTIONS.length - 1) {
+          currentQ++;
+          renderQuestion();
+        } else {
+          renderResultsView(false);
+          showView('viewResults');
+        }
+      }, 200);
+    }
+
+    /* ============================================================
+       SCORING & RESULTS
+       ============================================================ */
+    function computeDimensionPercentages() {
+      const raw = { d1: 0, d2: 0, d3: 0, d4: 0 };
+      answers.forEach(ans => {
+        if (ans && raw.hasOwnProperty(ans.dim)) {
+          raw[ans.dim] += ans.value;
+        }
+      });
+
+      const pct = {};
+      Object.keys(DIMENSIONS).forEach(k => {
+        pct[k] = Math.min(100, Math.round((raw[k] / DIMENSIONS[k].max) * 100));
+      });
+      return pct;
+    }
+
+    function getLevelLabel(p) {
+      if (p >= 75) return 'High';
+      if (p >= 50) return 'Elevated';
+      if (p >= 25) return 'Moderate';
+      return 'Low';
+    }
+
+    function renderResultsView(scrollToToolkit) {
+      const completed = hasCompletedAudit();
+      const personalizedEl = document.getElementById('personalizedResults');
+      const autoBannerEl = document.getElementById('autoUnlockBanner');
+
+      if (completed) {
+        personalizedEl.classList.remove('hidden');
+        autoBannerEl.classList.add('hidden');
+
+        const pcts = computeDimensionPercentages();
+        // Find dominant dimension
+        let dominantKey = 'd1';
+        let maxPct = -1;
+        Object.keys(pcts).forEach(k => {
+          if (pcts[k] > maxPct) {
+            maxPct = pcts[k];
+            dominantKey = k;
+          }
+        });
+
+        const arch = ARCHETYPES[dominantKey];
+        document.getElementById('archetypeKicker').textContent = arch.kicker;
+        document.getElementById('archetypeTitle').textContent = arch.name;
+        document.getElementById('archetypePara1').textContent = arch.p1;
+        document.getElementById('archetypePara2').textContent = arch.p2;
+        document.getElementById('intensityBadge').textContent = `Pattern Intensity: ${maxPct}%`;
+        document.getElementById('blindSpotText').textContent = arch.blindSpot;
+
+        // 4 Dimension Bars
+        const barsEl = document.getElementById('dimensionBars');
+        barsEl.innerHTML = '';
+        ['d1', 'd2', 'd3', 'd4'].forEach(k => {
+          const dim = DIMENSIONS[k];
+          const p = pcts[k];
+          const row = document.createElement('div');
+          row.className = 'dim-row';
+          row.innerHTML = `
+            <div class="dim-meta">
+              <span>${dim.name}</span>
+              <span><span class="dim-level-tag">${getLevelLabel(p)}</span>${p}%</span>
+            </div>
+            <div class="dim-track">
+              <div class="dim-fill" style="width:${p}%; background-color:${dim.color};"></div>
+            </div>
+          `;
+          barsEl.appendChild(row);
+        });
+
+        // Free Script
+        document.getElementById('freeScriptTitle').textContent = arch.freeScriptTitle;
+        document.getElementById('freeScriptBody').textContent = arch.freeScript;
+        const copyBtn = document.getElementById('btnCopyFreeScript');
+        copyBtn.onclick = () => copyText(arch.freeScript, copyBtn);
+      } else {
+        personalizedEl.classList.add('hidden');
+        autoBannerEl.classList.remove('hidden');
+      }
+
+      updateUnlockSections();
+      refreshGlobalUI();
+
+      if (scrollToToolkit && isUnlocked) {
+        setTimeout(() => {
+          const tk = document.getElementById('unlockedToolkit');
+          if (tk) tk.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 120);
+      }
+    }
+
+    /* ============================================================
+       UNLOCK MECHANISM & TOOLKIT MODULES
+       ============================================================ */
+    function updateUnlockSections() {
+      const paywall = document.getElementById('paywallGate');
+      const toolkit = document.getElementById('unlockedToolkit');
+
+      if (isUnlocked) {
+        paywall.classList.add('hidden');
+        toolkit.classList.remove('hidden');
+        renderPaidScripts();
+        renderBreakerChecks();
+        renderVault();
+        renderMoneyDateSteps();
+        renderRewireChecklist();
+      } else {
+        paywall.classList.remove('hidden');
+        toolkit.classList.add('hidden');
+      }
+    }
+
+    function handleUnlockAttempt(inputEl, msgEl, fromLanding) {
+      const code = (inputEl.value || '').trim().toUpperCase();
+      if (code === VALID_CODE) {
+        isUnlocked = true;
+        try { localStorage.setItem(STORAGE_KEYS.UNLOCKED, 'true'); } catch (e) {}
+        msgEl.textContent = 'Unlocked ✓ Opening your complete toolkit...';
+        msgEl.className = 'feedback-msg msg-ok';
+
+        if (fromLanding) {
+          setTimeout(() => {
+            renderResultsView(false);
+            showView('viewResults');
+          }, 240);
+        } else {
+          updateUnlockSections();
+          refreshGlobalUI();
+          setTimeout(() => {
+            document.getElementById('unlockedToolkit').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }, 140);
+        }
+      } else {
+        msgEl.textContent = 'Code not recognized. Please check your PDF access guide and try again.';
+        msgEl.className = 'feedback-msg msg-err';
+      }
+    }
+
+    // MODULE 01: 15 Paid Scripts
+    function renderPaidScripts() {
+      const container = document.getElementById('paidScriptsContainer');
+      container.innerHTML = '';
+
+      PAID_SCRIPTS.forEach(item => {
+        const scriptText = item[currentTone];
+        const card = document.createElement('div');
+        card.className = 'paid-script-item';
+
+        const top = document.createElement('div');
+        top.className = 'paid-script-top';
+
+        const title = document.createElement('div');
+        title.className = 'paid-script-title';
+        title.textContent = item.title;
+
+        const copyBtn = document.createElement('button');
+        copyBtn.type = 'button';
+        copyBtn.className = 'btn btn-sm';
+        copyBtn.textContent = 'Copy';
+        copyBtn.addEventListener('click', () => copyText(scriptText, copyBtn));
+
+        top.appendChild(title);
+        top.appendChild(copyBtn);
+
+        const quote = document.createElement('p');
+        quote.className = 'script-quote';
+        quote.style.backgroundColor = '#FFFDF8';
+        quote.textContent = scriptText;
+
+        card.appendChild(top);
+        card.appendChild(quote);
+        container.appendChild(card);
+      });
+    }
+
+    // MODULE 02: 72-Hour Doom-Spending Breaker
+    function renderBreakerChecks() {
+      const container = document.getElementById('breakerChecksContainer');
+      container.innerHTML = '';
+
+      BREAKER_CHECKS.forEach(chk => {
+        const val = breakerAnswers[chk.id];
+        const row = document.createElement('div');
+        row.className = 'self-check-item';
+        row.innerHTML = `
+          <span>${chk.text}</span>
+          <div class="yn-group">
+            <button type="button" class="yn-btn ${val === 'yes' ? 'active-yes' : ''}" data-id="${chk.id}" data-val="yes">Yes</button>
+            <button type="button" class="yn-btn ${val === 'no' ? 'active-no' : ''}" data-id="${chk.id}" data-val="no">No</button>
+          </div>
+        `;
+        row.querySelectorAll('.yn-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            breakerAnswers[chk.id] = btn.getAttribute('data-val');
+            renderBreakerChecks();
+            updateBreakerVerdict();
+          });
+        });
+        container.appendChild(row);
+      });
+    }
+
+    function updateBreakerVerdict() {
+      const box = document.getElementById('breakerVerdictBox');
+      const title = document.getElementById('breakerVerdictTitle');
+      const desc = document.getElementById('breakerVerdictDesc');
+
+      const answeredCount = Object.keys(breakerAnswers).length;
+      if (answeredCount < BREAKER_CHECKS.length) {
+        box.className = 'verdict-box';
+        title.textContent = `Answer all 4 checks (${answeredCount}/4 done) for an instant verdict`;
+        desc.textContent = 'Separating emotional relief from genuine need takes less than 20 seconds.';
+        return;
+      }
+
+      let redFlags = 0;
+      BREAKER_CHECKS.forEach(chk => {
+        const ans = breakerAnswers[chk.id];
+        if (chk.impulseIfYes && ans === 'yes') redFlags++;
+        if (!chk.impulseIfYes && ans === 'no') redFlags++;
+      });
+
+      if (redFlags >= 1) {
+        box.className = 'verdict-box pause';
+        title.textContent = 'Verdict: Pause for 72 Hours';
+        desc.textContent = 'This purchase shows classic emotional or impulse-spending signals. Park it in the vault below—if you still want it in 3 days, you can buy it with a clear head.';
+      } else {
+        box.className = 'verdict-box green';
+        title.textContent = 'Verdict: Green Light ✓';
+        desc.textContent = 'This looks intentional, planned, and aligned with your budget. Enjoy it guilt-free—or still park it in the vault if you want extra peace of mind.';
+      }
+    }
+
+    function saveVault() {
+      try { localStorage.setItem(STORAGE_KEYS.VAULT, JSON.stringify(vaultItems)); } catch (e) {}
+    }
+
+    function renderVault() {
+      const container = document.getElementById('vaultListContainer');
+      const totalPill = document.getElementById('totalPausedPill');
+
+      let totalPaused = 0;
+      vaultItems.forEach(item => {
+        if (item.status !== 'bought') totalPaused += Number(item.price) || 0;
+      });
+      totalPill.textContent = `Total Impulse Spend Paused: $${totalPaused.toLocaleString()}`;
+
+      container.innerHTML = '';
+      if (vaultItems.length === 0) {
+        container.innerHTML = '<p class="body-p" style="font-size:0.85rem; color:var(--ink-soft);">Your cooling-off vault is empty. Add an item above to start tracking dollars paused.</p>';
+        return;
+      }
+
+      vaultItems.forEach(item => {
+        const row = document.createElement('div');
+        row.className = 'vault-item ' + (item.status || 'paused');
+
+        const statusText = item.status === 'skipped' ? 'Skipped & Saved ✓' : (item.status === 'bought' ? 'Bought Later' : 'Paused (72h)');
+        row.innerHTML = `
+          <div>
+            <strong style="display:block; font-size:0.9rem;">${item.name} — $${Number(item.price).toLocaleString()}</strong>
+            <span style="font-size:0.78rem; color:var(--ink-muted);">${statusText} · Added ${item.date}</span>
+          </div>
+          <div class="vault-actions">
+            <button type="button" class="btn btn-sm js-skip" style="padding:5px 10px; font-size:0.75rem;">Skipped ✓</button>
+            <button type="button" class="btn btn-sm js-bought" style="padding:5px 10px; font-size:0.75rem;">Bought</button>
+            <button type="button" class="btn btn-sm js-del" style="padding:5px 10px; font-size:0.75rem;">Delete</button>
+          </div>
+        `;
+
+        row.querySelector('.js-skip').addEventListener('click', () => {
+          item.status = 'skipped';
+          saveVault();
+          renderVault();
+        });
+        row.querySelector('.js-bought').addEventListener('click', () => {
+          item.status = 'bought';
+          saveVault();
+          renderVault();
+        });
+        row.querySelector('.js-del').addEventListener('click', () => {
+          vaultItems = vaultItems.filter(v => v.id !== item.id);
+          saveVault();
+          renderVault();
+        });
+
+        container.appendChild(row);
+      });
+    }
+
+    // MODULE 03: 20-Minute No-Shame Money Date
+    function updateMoneyDateClock() {
+      const m = Math.floor(dateTimerSeconds / 60);
+      const s = dateTimerSeconds % 60;
+      document.getElementById('moneyDateClock').textContent =
+        `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function toggleMoneyDateTimer() {
+      const btn = document.getElementById('btnTimerStartPause');
+      if (dateTimerInterval) {
+        clearInterval(dateTimerInterval);
+        dateTimerInterval = null;
+        btn.textContent = 'Resume Timer';
+      } else {
+        if (dateTimerSeconds <= 0) dateTimerSeconds = 20 * 60;
+        btn.textContent = 'Pause';
+        dateTimerInterval = setInterval(() => {
+          dateTimerSeconds--;
+          if (dateTimerSeconds <= 0) {
+            dateTimerSeconds = 0;
+            clearInterval(dateTimerInterval);
+            dateTimerInterval = null;
+            btn.textContent = 'Start Timer';
+          }
+          updateMoneyDateClock();
+        }, 1000);
+      }
+    }
+
+    function resetMoneyDateTimer() {
+      if (dateTimerInterval) {
+        clearInterval(dateTimerInterval);
+        dateTimerInterval = null;
+      }
+      dateTimerSeconds = 20 * 60;
+      document.getElementById('btnTimerStartPause').textContent = 'Start Timer';
+      updateMoneyDateClock();
+    }
+
+    function renderMoneyDateSteps() {
+      const container = document.getElementById('moneyDateStepsContainer');
+      container.innerHTML = '';
+
+      MONEY_DATE_STEPS.forEach(step => {
+        const done = !!moneyDateChecks[step.id];
+        const card = document.createElement('div');
+        card.className = 'protocol-step' + (done ? ' done' : '');
+
+        const head = document.createElement('label');
+        head.className = 'protocol-head';
+        head.innerHTML = `
+          <input type="checkbox" ${done ? 'checked' : ''} />
+          <div>
+            <div style="font-weight:800; font-size:0.92rem;">${step.title}</div>
+            <div style="font-size:0.84rem; color:var(--ink-muted); margin-top:2px;">${step.desc}</div>
+          </div>
+        `;
+
+        const cb = head.querySelector('input');
+        cb.addEventListener('change', () => {
+          moneyDateChecks[step.id] = cb.checked;
+          try { localStorage.setItem(STORAGE_KEYS.DATE_CHECKS, JSON.stringify(moneyDateChecks)); } catch (e) {}
+          renderMoneyDateSteps();
+        });
+
+        const ta = document.createElement('textarea');
+        ta.className = 'protocol-note';
+        ta.placeholder = step.placeholder;
+        ta.value = moneyDateNotes[step.id] || '';
+        ta.addEventListener('input', () => {
+          moneyDateNotes[step.id] = ta.value;
+          try { localStorage.setItem(STORAGE_KEYS.DATE_NOTES, JSON.stringify(moneyDateNotes)); } catch (e) {}
+        });
+
+        card.appendChild(head);
+        card.appendChild(ta);
+        container.appendChild(card);
+      });
+    }
+
+    // MODULE 04: Rewire Checklist
+    function renderRewireChecklist() {
+      const container = document.getElementById('rewireChecklistContainer');
+      container.innerHTML = '';
+
+      let totalDone = 0;
+      REWIRE_HABITS.forEach(h => { if (rewireChecks[h.id]) totalDone++; });
+      const pill = document.getElementById('rewireCounterPill');
+      pill.textContent = `${totalDone} / ${REWIRE_HABITS.length} Done`;
+      pill.className = totalDone === REWIRE_HABITS.length ? 'pill pill-forest' : 'pill pill-mustard';
+
+      const filtered = rewireFilter === 'all'
+        ? REWIRE_HABITS
+        : REWIRE_HABITS.filter(h => h.dim === rewireFilter);
+
+      filtered.forEach(h => {
+        const checked = !!rewireChecks[h.id];
+        const row = document.createElement('label');
+        row.className = 'habit-row' + (checked ? ' checked' : '');
+        row.innerHTML = `
+          <input type="checkbox" ${checked ? 'checked' : ''} />
+          <div style="flex:1;">
+            <span class="pill pill-soft" style="font-size:0.65rem; padding:2px 8px; margin-bottom:4px;">${h.tag}</span>
+            <div class="habit-text" style="font-size:0.89rem; font-weight:600;">${h.text}</div>
+          </div>
+        `;
+        const cb = row.querySelector('input');
+        cb.addEventListener('change', () => {
+          rewireChecks[h.id] = cb.checked;
+          try { localStorage.setItem(STORAGE_KEYS.REWIRE_CHECKS, JSON.stringify(rewireChecks)); } catch (e) {}
+          renderRewireChecklist();
+        });
+        container.appendChild(row);
+      });
+    }
+
+    /* ============================================================
+       INIT & EVENT LISTENERS
+       ============================================================ */
+    function init() {
+      loadState();
+      refreshGlobalUI();
+      updateMoneyDateClock();
+
+      const goHome = () => {
+        refreshGlobalUI();
+        showView('viewLanding');
+      };
+
+      document.getElementById('brandHomeBtn').addEventListener('click', goHome);
+      document.getElementById('brandHomeBtn').addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') goHome();
+      });
+
+      document.getElementById('btnStartAudit').addEventListener('click', () => {
+        currentQ = 0;
+        renderQuestion();
+        showView('viewQuiz');
+      });
+
+      document.getElementById('btnViewSaved').addEventListener('click', () => {
+        renderResultsView(false);
+        showView('viewResults');
+      });
+
+      document.getElementById('btnJumpToolkit').addEventListener('click', () => {
+        renderResultsView(true);
+        showView('viewResults');
+      });
+
+      document.getElementById('btnToggleLandingUnlock').addEventListener('click', () => {
+        const drawer = document.getElementById('landingUnlockDrawer');
+        drawer.classList.toggle('hidden');
+        if (!drawer.classList.contains('hidden')) document.getElementById('landingUnlockInput').focus();
+      });
+
+      document.getElementById('btnLandingUnlock').addEventListener('click', () => {
+        handleUnlockAttempt(
+          document.getElementById('landingUnlockInput'),
+          document.getElementById('landingUnlockMsg'),
+          true
+        );
+      });
+      document.getElementById('landingUnlockInput').addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          handleUnlockAttempt(
+            document.getElementById('landingUnlockInput'),
+            document.getElementById('landingUnlockMsg'),
+            true
+          );
+        }
+      });
+
+      // Quiz nav
+      document.getElementById('btnPrevQ').addEventListener('click', () => {
+        if (currentQ > 0) {
+          currentQ--;
+          renderQuestion();
+        }
+      });
+      document.getElementById('btnQuizHome').addEventListener('click', goHome);
+
+      // Results actions
+      document.getElementById('btnRetakeAudit').addEventListener('click', () => {
+        answers = new Array(QUESTIONS.length).fill(null);
+        saveAnswers();
+        currentQ = 0;
+        renderQuestion();
+        showView('viewQuiz');
+      });
+      document.getElementById('btnBackToStart').addEventListener('click', goHome);
+      document.getElementById('btnTakeAuditBanner').addEventListener('click', () => {
+        currentQ = 0;
+        renderQuestion();
+        showView('viewQuiz');
+      });
+
+      // Paywall unlock
+      document.getElementById('btnPaywallUnlock').addEventListener('click', () => {
+        handleUnlockAttempt(
+          document.getElementById('paywallUnlockInput'),
+          document.getElementById('paywallUnlockMsg'),
+          false
+        );
+      });
+      document.getElementById('paywallUnlockInput').addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          handleUnlockAttempt(
+            document.getElementById('paywallUnlockInput'),
+            document.getElementById('paywallUnlockMsg'),
+            false
+          );
+        }
+      });
+
+      // Module 1 Tone Tabs
+      document.querySelectorAll('[data-tone]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentTone = btn.getAttribute('data-tone');
+          document.querySelectorAll('[data-tone]').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderPaidScripts();
+        });
+      });
+
+      // Module 2 Add to Vault
+      document.getElementById('btnAddToVault').addEventListener('click', () => {
+        const nameEl = document.getElementById('breakerItemName');
+        const priceEl = document.getElementById('breakerItemPrice');
+        const msgEl = document.getElementById('breakerFormMsg');
+
+        const name = nameEl.value.trim();
+        const price = parseFloat(priceEl.value);
+
+        if (!name || isNaN(price) || price <= 0) {
+          msgEl.textContent = 'Enter both an item name and a valid price.';
+          msgEl.className = 'feedback-msg msg-err';
+          return;
+        }
+
+        vaultItems.unshift({
+          id: Date.now(),
+          name: name,
+          price: Math.round(price),
+          status: 'paused',
+          date: new Date().toLocaleDateString()
+        });
+        saveVault();
+        renderVault();
+
+        nameEl.value = '';
+        priceEl.value = '';
+        breakerAnswers = {};
+        renderBreakerChecks();
+        updateBreakerVerdict();
+
+        msgEl.textContent = 'Added to 72-Hour Vault ✓';
+        msgEl.className = 'feedback-msg msg-ok';
+        setTimeout(() => { msgEl.textContent = ''; }, 2200);
+      });
+
+      // Module 3 Money Date Timer & Reset
+      document.getElementById('btnTimerStartPause').addEventListener('click', toggleMoneyDateTimer);
+      document.getElementById('btnTimerReset').addEventListener('click', resetMoneyDateTimer);
+      document.getElementById('btnResetMoneyDate').addEventListener('click', () => {
+        moneyDateChecks = {};
+        moneyDateNotes = {};
+        try {
+          localStorage.setItem(STORAGE_KEYS.DATE_CHECKS, '{}');
+          localStorage.setItem(STORAGE_KEYS.DATE_NOTES, '{}');
+        } catch (e) {}
+        resetMoneyDateTimer();
+        renderMoneyDateSteps();
+      });
+
+      // Module 4 Rewire Filter & Reset
+      document.querySelectorAll('[data-filter]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          rewireFilter = btn.getAttribute('data-filter');
+          document.querySelectorAll('[data-filter]').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderRewireChecklist();
+        });
+      });
+
+      document.getElementById('btnResetRewire').addEventListener('click', () => {
+        rewireChecks = {};
+        try { localStorage.setItem(STORAGE_KEYS.REWIRE_CHECKS, '{}'); } catch (e) {}
+        renderRewireChecklist();
+      });
+
+      // Fresh Auto-Unlock UX: immediately open Results + Unlocked Toolkit
+      if (openedViaAutoUnlock) {
+        renderResultsView(false);
+        showView('viewResults');
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
